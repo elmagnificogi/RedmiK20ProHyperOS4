@@ -1,0 +1,11 @@
+# Local ROM packages and extraction workdirs are too large for GitHub.
+*.zip
+!magisk/raphael_autobrightness_fix.zip
+*.rar
+*.img
+*.br
+*.dat
+_work/
+_extract_meta/
+*.keystore
+*.pk8

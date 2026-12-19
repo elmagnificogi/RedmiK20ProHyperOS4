@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="raphael.autobrightness.overlay"
+    android:versionCode="1"
+    android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="35" />
+    <overlay
+        android:targetPackage="android"
+        android:priority="9999"
+        android:isStatic="true" />
+    <application
+        android:hasCode="false"
+        android:extractNativeLibs="false" />
+</manifest>

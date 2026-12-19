@@ -1,0 +1,6 @@
+id=raphael_autobrightness_fix
+name=Raphael HyperOS4 Auto Brightness Fix
+version=v1.0
+versionCode=1
+author=local
+description=Raise lock-screen auto-brightness floor and restore matching nits/backlight/lux arrays for Redmi K20 Pro HyperOS 4.
