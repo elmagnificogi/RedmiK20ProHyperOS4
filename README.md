@@ -21,14 +21,16 @@
 提供两种用法，效果相同：
 
 1. **Magisk 模块**：不用重刷系统，适合已经刷过原包的手机
-2. **替换 product overlay**：给重新打包刷机包用
+2. **刷入修正后的完整刷机包**
 
-完整修正刷机包大约 5 GB，超过 GitHub 单文件限制，所以仓库里只放修复文件，不放整包。
+下载地址：[v1.0.0 Release](https://github.com/elmagnificogi/RedmiK20ProHyperOS4/releases/tag/v1.0.0)
+
+完整修正刷机包大约 4.75 GiB，超过 GitHub 单个 Release 附件 2 GiB 上限，所以 Release 里是 3 个分卷。合并方法和校验值见该 Release 说明，以及 [`SHA256SUMS.txt`](https://github.com/elmagnificogi/RedmiK20ProHyperOS4/releases/download/v1.0.0/SHA256SUMS.txt)。
 
 ## 方法一：安装 Magisk 模块
 
 1. 手机已 root，并打开 Magisk
-2. 安装 [`magisk/raphael_autobrightness_fix.zip`](magisk/raphael_autobrightness_fix.zip)
+2. 安装 [`raphael_autobrightness_fix.zip`](https://github.com/elmagnificogi/RedmiK20ProHyperOS4/releases/download/v1.0.0/raphael_autobrightness_fix.zip)
 3. 重启
 4. 打开自动亮度，锁屏后再唤醒，确认屏幕能看清
 
@@ -38,21 +40,27 @@
 
 如需撤销，在 Magisk 里禁用该模块并重启即可。
 
-## 方法二：替换刷机包里的 overlay
+## 方法二：刷入修正刷机包
 
-修正后的 overlay：
+从 Release 下载这 3 个分卷：
 
-[`rom/AospFrameworkResOverlay.apk`](rom/AospFrameworkResOverlay.apk)
+- `Raphael_HyperOS4.0.0.16_V2.5_KameYuki_brightness_fix.zip.001`
+- `Raphael_HyperOS4.0.0.16_V2.5_KameYuki_brightness_fix.zip.002`
+- `Raphael_HyperOS4.0.0.16_V2.5_KameYuki_brightness_fix.zip.003`
 
-它对应原包 product 分区中的：
+Windows 合并：
 
-`/overlay/AospFrameworkResOverlay.apk`
+```bat
+copy /b Raphael_HyperOS4.0.0.16_V2.5_KameYuki_brightness_fix.zip.001+Raphael_HyperOS4.0.0.16_V2.5_KameYuki_brightness_fix.zip.002+Raphael_HyperOS4.0.0.16_V2.5_KameYuki_brightness_fix.zip.003 Raphael_HyperOS4.0.0.16_V2.5_KameYuki_brightness_fix.zip
+```
 
-本地已生成的修正刷机包文件名是：
+合并后完整包大小应为 `5096932918` 字节，SHA-256 应为：
 
-`Raphael_HyperOS4.0.0.16_V2.5_KameYuki_brightness_fix.zip`
+`67A800FE635BD91CC07A775E1747560EBD67363DE1C1D650AE2A73325F26BEB3`
 
 刷入修正包后，如果手机上还装着 Magisk 模块，可以关掉模块，避免两层 overlay 叠在一起。
+
+仓库里的 [`rom/AospFrameworkResOverlay.apk`](rom/AospFrameworkResOverlay.apk) 是写入该刷机包的修正 overlay，对应原包 product 分区中的 `/overlay/AospFrameworkResOverlay.apk`。
 
 ## 目录
 
