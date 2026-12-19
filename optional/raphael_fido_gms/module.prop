@@ -1,0 +1,6 @@
+id=raphael_fido_gms
+name=Raphael HyperOS4 FIDO QR to Google
+version=v1.0
+versionCode=1
+author=local
+description=Route Xiaomi scanner FIDO QR codes to Google Play services, disable broken Xiaomi FIDO ASM, and prefer Google Password Manager.

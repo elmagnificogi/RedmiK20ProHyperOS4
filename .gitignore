@@ -1,6 +1,7 @@
 # Local ROM packages and extraction workdirs are too large for GitHub.
 *.zip
 !magisk/raphael_autobrightness_fix.zip
+!optional/raphael_fido_gms.zip
 *.rar
 *.img
 *.br
