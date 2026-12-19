@@ -1,0 +1,6 @@
+id=raphael_disable_ir
+name=Raphael HyperOS4 Disable Fake IR
+version=v1.0
+versionCode=1
+author=local
+description=Mark Redmi K20 Pro as having no IR blaster. The HyperOS 4 port incorrectly sets support_ir to true.

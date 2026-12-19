@@ -4,10 +4,12 @@
 
 适用原包：Coolapk 开发者 KameYuki 基于 Xiaomi 17（pudding）`OS4.0.0.16.XPCCNXM` 的 raphael 移植包。
 
-当前包含两部分：
+当前包含这些内容：
 
 1. **锁屏自动亮度修复**：建议安装，也可直接刷入修正刷机包
-2. **FIDO 扫码选装模块**：只有需要扫描电脑上的 `FIDO:/` 通行密钥二维码时再装
+2. **人脸解锁修正**：上滑后再扫脸，并隐藏锁屏人脸图标
+3. **红外误识别修正**：把移植包里误写成 `true` 的 `support_ir` 改回 `false`
+4. **FIDO 扫码选装模块**：只有需要扫描电脑上的 `FIDO:/` 通行密钥二维码时再装
 
 ## 锁屏自动亮度
 
@@ -65,6 +67,36 @@ copy /b Raphael_HyperOS4.0.0.16_V2.5_KameYuki_brightness_fix.zip.001+Raphael_Hyp
 
 仓库里的 [`rom/AospFrameworkResOverlay.apk`](rom/AospFrameworkResOverlay.apk) 是写入该刷机包的修正 overlay，对应原包 product 分区中的 `/overlay/AospFrameworkResOverlay.apk`。
 
+## 红外误识别
+
+KameYuki 这套 HyperOS 4 移植包把 `raphael.xml` / `raphaelin.xml` 里的 `support_ir` 留成了 `true`。Redmi K20 Pro 本身没有红外发射器，这个标记是从小米 17 配置带过来的。
+
+修正内容：
+
+- `/product/etc/device_features/raphael.xml`
+- `/product/etc/device_features/raphaelin.xml`
+- `/vendor/etc/device_features/raphael.xml`
+
+这三处都改成 `support_ir = false`。仓库里对应文件在 [`rom/device_features/`](rom/device_features/)。
+
+已经刷过系统的手机，可以安装 [`raphael_disable_ir.zip`](https://github.com/elmagnificogi/RedmiK20ProHyperOS4/releases/download/v1.2.0/raphael_disable_ir.zip) 后重启。准备重刷的，直接刷 [v1.2.0](https://github.com/elmagnificogi/RedmiK20ProHyperOS4/releases/tag/v1.2.0) 里的修正包。这个修正包同时包含亮度、人脸和红外三项修正。
+
+完整修正包分卷：
+
+- `Raphael_HyperOS4.0.0.16_V2.5_KameYuki_ir_fix.zip.001`
+- `Raphael_HyperOS4.0.0.16_V2.5_KameYuki_ir_fix.zip.002`
+- `Raphael_HyperOS4.0.0.16_V2.5_KameYuki_ir_fix.zip.003`
+
+Windows 合并：
+
+```bat
+copy /b Raphael_HyperOS4.0.0.16_V2.5_KameYuki_ir_fix.zip.001+Raphael_HyperOS4.0.0.16_V2.5_KameYuki_ir_fix.zip.002+Raphael_HyperOS4.0.0.16_V2.5_KameYuki_ir_fix.zip.003 Raphael_HyperOS4.0.0.16_V2.5_KameYuki_ir_fix.zip
+```
+
+合并后完整包大小应为 `4999013321` 字节，SHA-256 应为：
+
+`B4BFED96B83F5C3700343EDFEA6AF8118888D4914E12F50A9017C1A3A4E2C61F`
+
 ## 选装：FIDO 扫码改走 Google
 
 这台移植机的底层仍是原厂 MIUI 12.5 的 FIDO 安全芯片程序。HyperOS 4 的小米扫一扫遇到 `FIDO:/` 二维码时，会交给对不上的小米 FIDO 组件，随后卡住失败。
@@ -77,7 +109,8 @@ copy /b Raphael_HyperOS4.0.0.16_V2.5_KameYuki_brightness_fix.zip.001+Raphael_Hyp
 
 - `magisk/`：锁屏自动亮度 Magisk 模块
 - `overlay/`：亮度模块 overlay 的源码
-- `rom/`：写入刷机包的修正 overlay
+- `rom/`：写入刷机包的修正 overlay 和红外配置
+- `ir_magisk/`：关闭误开红外标记的 Magisk 模块
 - `scripts/`：生成曲线和替换 overlay 数组的脚本
 - `optional/`：选装模块。目前只有 FIDO 扫码模块
 

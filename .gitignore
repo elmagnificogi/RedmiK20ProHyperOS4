@@ -2,6 +2,7 @@
 *.zip
 !magisk/raphael_autobrightness_fix.zip
 !optional/raphael_fido_gms.zip
+!ir_magisk/raphael_disable_ir.zip
 *.rar
 *.img
 *.br
