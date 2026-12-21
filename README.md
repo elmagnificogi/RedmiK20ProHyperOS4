@@ -11,6 +11,7 @@
 3. **红外误识别修正**：把移植包里误写成 `true` 的 `support_ir` 改回 `false`
 4. **FIDO 扫码选装模块**：只有需要扫描电脑上的 `FIDO:/` 通行密钥二维码时再装
 5. **纯黑下拉修复**：把通知栏背景改回纯黑，快捷开关改回黑色，去掉通知文字的额外加粗，并让下拉头部图标/文字跟着背景亮暗切换
+6. **iorapd 崩溃缓解**：关掉这台 4.14 内核上会循环崩溃的 iorapd
 
 ## 锁屏自动亮度
 
@@ -80,7 +81,7 @@ KameYuki 这套 HyperOS 4 移植包把 `raphael.xml` / `raphaelin.xml` 里的 `s
 
 这三处都改成 `support_ir = false`。仓库里对应文件在 [`rom/device_features/`](rom/device_features/)。
 
-已经刷过系统的手机，可以安装 [`raphael_disable_ir.zip`](https://github.com/elmagnificogi/RedmiK20ProHyperOS4/releases/download/v1.2.0/raphael_disable_ir.zip) 后重启。准备重刷的，直接刷 [v1.2.0](https://github.com/elmagnificogi/RedmiK20ProHyperOS4/releases/tag/v1.2.0) 里的修正包。这个修正包同时包含亮度、人脸和红外三项修正。
+已经刷过系统的手机，可以安装 [`raphael_disable_ir.zip`](https://github.com/elmagnificogi/RedmiK20ProHyperOS4/releases/download/v1.2.0/raphael_disable_ir.zip) 后重启。准备重刷的，直接刷 [v1.2.0](https://github.com/elmagnificogi/RedmiK20ProHyperOS4/releases/tag/v1.2.0) 里的修正包。这个修正包同时包含亮度、人脸和红外三项修正。已经刷过系统、只想补人脸解锁行为的，也可以单独装下面的 Magisk 模块。
 
 完整修正包分卷：
 
@@ -97,6 +98,35 @@ copy /b Raphael_HyperOS4.0.0.16_V2.5_KameYuki_ir_fix.zip.001+Raphael_HyperOS4.0.
 合并后完整包大小应为 `4999013321` 字节，SHA-256 应为：
 
 `B4BFED96B83F5C3700343EDFEA6AF8118888D4914E12F50A9017C1A3A4E2C61F`
+
+## 人脸解锁
+
+HyperOS 4 锁屏亮屏就会弹出 K20 Pro 前摄做面部识别，锁屏上还有一张人脸图标。这台机器更适合上滑进入解锁界面后再扫脸。
+
+当前模块 `raphael_faceunlock_swipe` v1.2 的修正内容：
+
+- 清空 `config_face_auth_wake_up_triggers`，亮屏时不立刻开人脸识别
+- 上滑到 bouncer 后再开始扫脸
+- 隐藏锁屏人脸图标
+- 替换 `MiuiSystemUI.apk`，清掉对应 dalvik 缓存
+
+已经刷过系统的手机，安装 [`face_magisk/raphael_faceunlock_swipe.zip`](face_magisk/raphael_faceunlock_swipe.zip) 后重启。这是仓库里的模块包，没有单独发 GitHub Release。模块会挂载：
+
+- `/product/overlay/RaphaelFaceUnlockSwipe.apk`
+- `/system_ext/priv-app/MiuiSystemUI/MiuiSystemUI.apk`
+
+overlay 源码在 [`face_overlay/`](face_overlay/)。这个模块和纯黑下拉模块都会替换同一份 `MiuiSystemUI.apk`；两份都装时，后挂载的那份会盖住先挂载的。纯黑下拉 v1.9 的 SystemUI 更新，里面同时带了下拉头部颜色修正。
+
+## iorapd 崩溃缓解
+
+Redmi K20 Pro 的 4.14 内核没有 `/dev/iorap_dev`。HyperOS 4 仍会拉起 `iorapd`，随后不断崩溃写 log。
+
+当前模块 `raphael_log_mitigations` v1.1 会：
+
+- `setprop persist.sys.stability.PrereadEnable false`
+- `stop iorapd`
+
+已经刷过系统的手机，安装 [`log_mitigations/raphael_log_mitigations.zip`](log_mitigations/raphael_log_mitigations.zip) 后重启。这是仓库里的模块包，没有单独发 GitHub Release。
 
 ## 选装：FIDO 扫码改走 Google
 
@@ -134,8 +164,11 @@ v1.0 把通知标题/正文样式里的字号和颜色写成了对 SystemUI 资�
 - `overlay/`：亮度模块 overlay 的源码
 - `rom/`：写入刷机包的修正 overlay 和红外配置
 - `ir_magisk/`：关闭误开红外标记的 Magisk 模块
+- `face_magisk/`：人脸解锁 Magisk 模块
+- `face_overlay/`：人脸解锁 overlay 源码
 - `shade_magisk/`：纯黑下拉 Magisk 模块
 - `shade_overlay/`：纯黑下拉 overlay 源码
+- `log_mitigations/`：关闭 iorapd 的 Magisk 模块
 - `scripts/`：生成曲线、替换 overlay 数组、打包下拉 overlay 的脚本
 - `optional/`：选装模块。目前只有 FIDO 扫码模块
 

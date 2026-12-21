@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Empty wake-up list: do not start face auth / popup camera on screen wake.
+         Face auth still starts after swipe-up to the bouncer. -->
+    <integer-array name="config_face_auth_wake_up_triggers" />
+</resources>

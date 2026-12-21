@@ -4,6 +4,8 @@
 !optional/raphael_fido_gms.zip
 !ir_magisk/raphael_disable_ir.zip
 !shade_magisk/raphael_black_shade.zip
+!face_magisk/raphael_faceunlock_swipe.zip
+!log_mitigations/raphael_log_mitigations.zip
 *.rar
 *.img
 *.br

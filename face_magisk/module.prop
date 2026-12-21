@@ -1,0 +1,6 @@
+id=raphael_faceunlock_swipe
+name=Raphael HyperOS4 Face Unlock After Swipe
+version=v1.2
+versionCode=3
+author=local
+description=Stop face unlock from popping the K20 Pro front camera immediately on wake; start face auth after swipe-up instead. Hide the lock-screen face icon.
