@@ -10,6 +10,7 @@
 2. **人脸解锁修正**：上滑后再扫脸，并隐藏锁屏人脸图标
 3. **红外误识别修正**：把移植包里误写成 `true` 的 `support_ir` 改回 `false`
 4. **FIDO 扫码选装模块**：只有需要扫描电脑上的 `FIDO:/` 通行密钥二维码时再装
+5. **纯黑下拉修复**：把通知栏背景改回纯黑，快捷开关改回黑色，去掉通知文字的额外加粗，并让下拉头部图标/文字跟着背景亮暗切换
 
 ## 锁屏自动亮度
 
@@ -105,13 +106,37 @@ copy /b Raphael_HyperOS4.0.0.16_V2.5_KameYuki_ir_fix.zip.001+Raphael_HyperOS4.0.
 
 详细说明见 [`optional/raphael_fido_gms/README.md`](optional/raphael_fido_gms/README.md)。下载地址：[v1.1.0 Release](https://github.com/elmagnificogi/RedmiK20ProHyperOS4/releases/tag/v1.1.0)
 
+## 纯黑下拉
+
+HyperOS 4 下拉通知栏会在黑色壁纸上再叠一层灰色模糊遮罩，截图里大约是 `#1F1F1F`；启用中的快捷开关是系统默认蓝色 `#0099FF`；通知标题和正文都带了 `bold`。这些值写在 `MiuiSystemUI` 和 `MIUISystemUIPlugin` 里，主题包改不到字重，开关颜色也没有跟上。浅色应用上放下拉时，头部时钟、运营商和快捷入口也容易仍是白色。
+
+当前模块 `raphael_a_black_shade` v1.9 的修正内容：
+
+- 保留原来的下拉遮罩路径，不再把深色背景抬成灰色
+- SystemUI 启用中的快捷开关底色改为黑色，浅色和深色模式都覆盖
+- 通知标题改为常规字形、字重 500；正文改为常规字形、字重 400
+- 锁屏电池条改回顶部电量条样式，并保持背景模糊
+- `MiuiQSHeaderView` 按 `DarkIconDispatcher` 的 `mDarkIntensity` 切换时钟、日期、运营商和快捷入口颜色：浅色遮罩用黑色，深色遮罩用白色
+
+已经刷过系统的手机，安装 [`shade_magisk/raphael_black_shade.zip`](shade_magisk/raphael_black_shade.zip) 后重启。这是仓库里的模块包，没有单独发 GitHub Release。模块会挂载：
+
+- `/product/overlay/RaphaelBlackShadeSystemUI.apk`
+- `/product/overlay/RaphaelBlackShadePlugin.apk`
+- `/system_ext/priv-app/MiuiSystemUI/MiuiSystemUI.apk`
+
+源码在 [`shade_overlay/`](shade_overlay/)，构建命令是 `node scripts/build_black_shade.js`。`rom/` 里也放了这两个 overlay，方便以后写进刷机包。
+
+v1.0 把通知标题/正文样式里的字号和颜色写成了对 SystemUI 资源的引用，通知布局 inflate 失败，消息通知不再显示。v1.1 改成直接写 `16sp`/`13sp` 和具体颜色。真正铺在下拉窗口上的灰色来自 `shade_dim_color=#59555555`，叠在纯黑壁纸上大约是 `#1F1F1F`。v1.2 把 SystemUI 和插件里的这个颜色都改成透明/`#000000`。后续版本改成替换 SystemUI，用来保住原来的遮罩路径，并让头部文字/图标跟着背景亮暗切换。
+
 ## 目录
 
 - `magisk/`：锁屏自动亮度 Magisk 模块
 - `overlay/`：亮度模块 overlay 的源码
 - `rom/`：写入刷机包的修正 overlay 和红外配置
 - `ir_magisk/`：关闭误开红外标记的 Magisk 模块
-- `scripts/`：生成曲线和替换 overlay 数组的脚本
+- `shade_magisk/`：纯黑下拉 Magisk 模块
+- `shade_overlay/`：纯黑下拉 overlay 源码
+- `scripts/`：生成曲线、替换 overlay 数组、打包下拉 overlay 的脚本
 - `optional/`：选装模块。目前只有 FIDO 扫码模块
 
 ## 说明

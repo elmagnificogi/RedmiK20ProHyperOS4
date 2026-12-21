@@ -1,0 +1,6 @@
+id=raphael_a_black_shade
+name=Raphael HyperOS4 Adaptive Shade
+version=v1.9
+versionCode=10
+author=local
+description=Keep the original shade mask path, stop lifting dark backgrounds to gray, keep black QS tiles and notification fonts, bring back the top battery line, and keep status bar icons readable on light shade backgrounds.

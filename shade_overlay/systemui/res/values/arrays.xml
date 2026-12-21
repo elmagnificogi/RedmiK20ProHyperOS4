@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="shade_blend_colors">
+        <item>#00000000</item>
+        <item>28</item>
+    </array>
+    <array name="window_background_blend_colors">
+        <item>#00000000</item>
+        <item>28</item>
+    </array>
+    <array name="shade_blend_colors_bionics">
+        <item>#00000000</item>
+        <item>28</item>
+    </array>
+    <array name="window_background_blend_colors_bionics">
+        <item>#00000000</item>
+        <item>28</item>
+    </array>
+</resources>
