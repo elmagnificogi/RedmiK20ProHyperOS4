@@ -13,6 +13,17 @@
 5. **纯黑下拉修复**：把通知栏背景改回纯黑，快捷开关改回黑色，去掉通知文字的额外加粗，并让下拉头部图标/文字跟着背景亮暗切换
 6. **iorapd 崩溃缓解**：关掉这台 4.14 内核上会循环崩溃的 iorapd
 
+## [v1.3.0 下载](https://github.com/elmagnificogi/RedmiK20ProHyperOS4/releases/tag/v1.3.0)
+
+按需选择 Magisk 模块，安装后重启。**两个下拉包只选一个**。这次没有更新完整 ROM。
+
+- 首次使用纯黑下拉，选 [下拉资源包](https://github.com/elmagnificogi/RedmiK20ProHyperOS4/releases/download/v1.3.0/raphael_black_shade_resources.zip)。包括通知配色、字重和 15% 黑色遮罩，不含修改 SystemUI 的头部换色代码。
+- 已装下拉 v1.9 且缺少 `RaphaelShadeDim.apk`，只装 [下拉遮罩增量包](https://github.com/elmagnificogi/RedmiK20ProHyperOS4/releases/download/v1.3.0/raphael_shade_dim.zip)。原模块已有该文件的手机不用再装。
+- [人脸唤醒资源包](https://github.com/elmagnificogi/RedmiK20ProHyperOS4/releases/download/v1.3.0/raphael_face_wake_resources.zip) 仅清空普通亮屏唤醒列表。已装人脸 v1.2 无需重复安装。强制上滑后才识别的 [v1.3 候选补丁源码](https://github.com/elmagnificogi/RedmiK20ProHyperOS4/releases/download/v1.3.0/raphael_face_swipe-v1.3-source.zip) 不能直接刷入。
+- [iorapd v1.1](https://github.com/elmagnificogi/RedmiK20ProHyperOS4/releases/download/v1.3.0/raphael_log_mitigations.zip) 用于缓解该移植包的 iorapd 循环崩溃。
+
+[SHA-256 校验值](https://github.com/elmagnificogi/RedmiK20ProHyperOS4/releases/download/v1.3.0/SHA256SUMS.txt) 覆盖以上 5 个 ZIP。资源 APK 与手机实装文件一致，资源版使用独立模块 ID，未在干净系统上单独刷入测试。旧版人脸和下拉完整包中的 SystemUI 未通过签名校验，本次只发布签名有效的资源和开发源码。附件由 [打包脚本](scripts/package_release_resources.py) 生成。
+
 ## 锁屏自动亮度
 
 锁屏后唤醒屏幕时，如果开启自动亮度，屏幕会先变亮，再切到自动亮度，随后变得非常暗，几乎看不清。固定亮度唤醒则正常。
@@ -128,7 +139,7 @@ Redmi K20 Pro 的 4.14 内核没有 `/dev/iorap_dev`。HyperOS 4 仍会拉起 `i
 - `setprop persist.sys.stability.PrereadEnable false`
 - `stop iorapd`
 
-已经刷过系统的手机，安装 [`log_mitigations/raphael_log_mitigations.zip`](log_mitigations/raphael_log_mitigations.zip) 后重启。这是仓库里的模块包，没有单独发 GitHub Release。
+在 [v1.3.0](https://github.com/elmagnificogi/RedmiK20ProHyperOS4/releases/tag/v1.3.0) 下载 `raphael_log_mitigations.zip`，安装后重启。禁用模块不会自动恢复之前的持久化预读属性。
 
 ## 选装：FIDO 扫码改走 Google
 
@@ -150,7 +161,7 @@ HyperOS 4 下拉通知栏会在黑色壁纸上再叠一层灰色模糊遮罩，�
 - 锁屏电池条改回顶部电量条样式，并保持背景模糊
 - `MiuiQSHeaderView` 按 `DarkIconDispatcher` 的 `mDarkIntensity` 切换时钟、日期、运营商和快捷入口颜色：浅色遮罩用黑色，深色遮罩用白色
 
-已经刷过系统的手机，安装 [`shade_magisk/raphael_black_shade.zip`](shade_magisk/raphael_black_shade.zip) 后重启。这是仓库里的模块包，没有单独发 GitHub Release。模块会挂载：
+仓库原有的 `raphael_black_shade.zip` 是 v1.9 完整包。v1.3.0 Release 提供下拉资源包和遮罩增量包。以下为 v1.9 原来的挂载文件。
 
 - `/product/overlay/RaphaelBlackShadeSystemUI.apk`
 - `/product/overlay/RaphaelBlackShadePlugin.apk`
