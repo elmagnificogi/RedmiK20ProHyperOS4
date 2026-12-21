@@ -88,7 +88,7 @@ def main():
         # This is a source tree, deliberately without module.prop at the ZIP root.
         src = {'face_swipe/' + f: source('face_swipe/' + f) for f in (
             'README.md', 'SwipeFaceGate.java', 'SwipeFaceGateTest.java',
-            'build.py', 'test.py', 'module.prop')}
+            'build.py', 'package_magisk.py', 'test.py', 'module.prop')}
         src['face_magisk/' + OVERLAY + FACE] = apks[FACE]
         for f in ('post-fs-data.sh', 'system/system_ext/priv-app/MiuiSystemUI/oat/.replace'):
             src['face_magisk/' + f] = source('face_magisk/' + f)

@@ -114,16 +114,18 @@ copy /b Raphael_HyperOS4.0.0.16_V2.5_KameYuki_ir_fix.zip.001+Raphael_HyperOS4.0.
 
 HyperOS 4 锁屏亮屏就会弹出 K20 Pro 前摄做面部识别，锁屏上还有一张人脸图标。这台机器更适合上滑进入解锁界面后再扫脸。
 
-仓库现有的 v1.2 模块只拦了普通亮屏。实机上充电动画、锁屏遮挡状态变化仍能启动识别，之前排队的请求也可能在下一次亮屏时执行。新的 [v1.3 候选补丁](face_swipe/README.md) 要求先有锁屏上滑，随后进入密码界面，指纹按下时取消本次请求。
+仓库现有的 v1.2 模块只拦了普通亮屏。实机上充电动画、锁屏遮挡状态变化仍能启动识别，之前排队的请求也可能在下一次亮屏时执行。[v1.3](face_swipe/README.md) 要求先有锁屏上滑，随后进入密码界面，指纹按下时取消本次请求。
 
-仓库旧版 `raphael_faceunlock_swipe` v1.2 的改动如下。
+[`face_magisk/raphael_faceunlock_swipe.zip`](face_magisk/raphael_faceunlock_swipe.zip) 是实机已装的 v1.3。没有 ROM 平台私钥时，用 [`face_swipe/package_magisk.py`](face_swipe/package_magisk.py) 把原 SystemUI 的签名块插回未签名包再打 Magisk zip；用 AOSP 测试证书签名会开机循环。构建步骤见 [`face_swipe/README.md`](face_swipe/README.md)。
+
+v1.2 的改动如下。
 
 - 清空 `config_face_auth_wake_up_triggers`，拦截普通唤醒事件
 - 保留密码界面显示时的人脸请求
 - 隐藏锁屏人脸图标
 - 替换 `MiuiSystemUI.apk`，清掉对应 dalvik 缓存
 
-[`face_magisk/raphael_faceunlock_swipe.zip`](face_magisk/raphael_faceunlock_swipe.zip) 仍是 v1.2，不含上面的候选补丁。它会挂载以下文件。
+v1.3 在此基础上替换带上滑门控的 `MiuiSystemUI.apk`。模块会挂载以下文件。
 
 - `/product/overlay/RaphaelFaceUnlockSwipe.apk`
 - `/system_ext/priv-app/MiuiSystemUI/MiuiSystemUI.apk`
@@ -200,6 +202,7 @@ python -B scripts/build_shade_dim.py --jdk D:/JSDK --build-tools D:/Android/Sdk/
 - `ir_magisk/`：关闭误开红外标记的 Magisk 模块
 - `face_magisk/`：人脸解锁 Magisk 模块
 - `face_overlay/`：人脸解锁 overlay 源码
+- `face_swipe/`：v1.3 上滑门控源码和 Magisk 打包脚本
 - `shade_magisk/`：纯黑下拉 Magisk 模块
 - `shade_overlay/`：纯黑下拉 overlay 源码
 - `log_mitigations/`：关闭 iorapd 的 Magisk 模块

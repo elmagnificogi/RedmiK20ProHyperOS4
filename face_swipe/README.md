@@ -1,6 +1,6 @@
 # Redmi K20 Pro 上滑后才启动人脸识别
 
-适用机型为 raphael，系统为 HyperOS 4 移植包 OS4.0.0.16.XPCCNXM，SystemUI 版本 17.03.260226.r（202602260）。这里是 `raphael_faceunlock_swipe` v1.3 候选补丁。现成的 `face_magisk/raphael_faceunlock_swipe.zip` 仍然是 v1.2。
+适用机型为 raphael，系统为 HyperOS 4 移植包 OS4.0.0.16.XPCCNXM，SystemUI 版本 17.03.260226.r（202602260）。`face_magisk/raphael_faceunlock_swipe.zip` 是实机已装上的 v1.3 Magisk 包。
 
 ## v1.2 为什么还会弹前摄
 
@@ -33,13 +33,31 @@ New-Item -ItemType Directory -Force -Path $base | Out-Null
 python -B face_swipe/build.py --jdk $jdk --build-tools $bt --android-jar $jar --apktool _work/apktool_2.12.1.jar --apk "$base/MiuiSystemUI.apk" --out $out
 ```
 
-输出的 `MiuiSystemUI-unsigned.apk` 是供 ROM 构建方签名的中间产物，不能直接安装。保留原 APK 的资源、清单和系统锁屏机制。签名方使用与目标 ROM 相同的受信任平台签名身份，签完后用以下命令生成 Magisk 包。脚本会核对 APK 签名、平台证书、对齐及签名前后的内容。
+输出的 `MiuiSystemUI-unsigned.apk` 是中间产物，不能直接安装。保留原 APK 的资源、清单和系统锁屏机制。
+
+### Magisk 实机打包（无平台私钥）
+
+仓库里没有这台 ROM 的平台签名私钥。用 AOSP 测试证书（`platform.pk8` / `c8a2e9bc…`）给 SystemUI 签名后，开机时 PackageManager 会报 `Signature mismatch on system package com.android.systemui for shared user android.uid.system`，`system_server` 循环崩溃。
+
+这台机器上能开机的做法是：把**构建输入 APK**里原来的 `APK Sig Block 42` 整段插回未签名包，证书仍是系统平台身份。`apksigner verify` 会因内容摘要对不上而失败，但 Magisk 挂载后可以进系统。实机 v1.3 就是这样打的。
+
+```powershell
+python -B face_swipe/package_magisk.py --orig "$base/MiuiSystemUI.apk" --unsigned "$out/MiuiSystemUI-unsigned.apk" --out $out --copy-to-tree
+```
+
+输出 `MiuiSystemUI-origsig.apk` 和 `raphael_faceunlock_swipe-v1.3.zip`。`--copy-to-tree` 会更新 `face_magisk/`。模块 ID、overlay 和 dalvik 缓存清理与 v1.2 相同。安装后必须重启。
+
+请勿把 AOSP 测试证书签过的 SystemUI 装进 Magisk。请勿把签名私钥放进仓库。
+
+### ROM 平台签名打包
+
+签名方若持有与目标 ROM 相同的受信任平台签名身份，签完后用下面命令生成 Magisk 包。脚本会核对 APK 签名、平台证书、对齐及签名前后的内容。此机系统平台证书 SHA-256 为 `c9009d01ebf9f5d0302bc71b2fe9aa9a47a432bba17308a3111b75d7b2149025`，和 overlay 的 Android 证书不同。
 
 ```powershell
 python -B face_swipe/build.py --jdk $jdk --build-tools $bt --out $out --signed "$out/MiuiSystemUI-signed.apk"
 ```
 
-通过检查后输出 `raphael_faceunlock_swipe-v1.3.zip`，沿用原模块 ID、挂载路径、overlay 及缓存处理。此机系统平台证书 SHA-256 为 `c9009d01ebf9f5d0302bc71b2fe9aa9a47a432bba17308a3111b75d7b2149025`，和 overlay 的 Android 证书不同。请勿把签名私钥放进仓库。
+通过检查后输出 `raphael_faceunlock_swipe-v1.3.zip`。
 
 ## 验证
 
