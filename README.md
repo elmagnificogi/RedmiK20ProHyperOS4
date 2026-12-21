@@ -160,6 +160,27 @@ HyperOS 4 下拉通知栏会在黑色壁纸上再叠一层灰色模糊遮罩，�
 
 v1.0 把通知标题/正文样式里的字号和颜色写成了对 SystemUI 资源的引用，通知布局 inflate 失败，消息通知不再显示。v1.1 改成直接写 `16sp`/`13sp` 和具体颜色。真正铺在下拉窗口上的灰色来自 `shade_dim_color=#59555555`，叠在纯黑壁纸上大约是 `#1F1F1F`。v1.2 把 SystemUI 和插件里的这个颜色都改成透明/`#000000`。后续版本改成替换 SystemUI，用来保住原来的遮罩路径，并让头部文字/图标跟着背景亮暗切换。
 
+### 白底下拉过亮
+
+这台 K20 Pro 实测下拉时 `ShadeBlendBlurController` 的 `combined=1.0`，`ShadeWindowBlurController` 的 `windowBlurRatio=0.0`。单独改 `shade_dim_color` 没有效果。原模块把 `shade_blend_colors` 设成全透明，白色页面下拉后仍接近纯白。
+
+[下拉混色补丁](shade_overlay/dim/res/values/arrays.xml) 沿用 `raphael_a_black_shade` 模块。新增的 [RaphaelShadeDim.apk](shade_magisk/system/product/overlay/RaphaelShadeDim.apk) 只覆盖 `shade_blend_colors` 和 `shade_blend_colors_bionics`，颜色为 `#26000000`，混合模式为 `3`。下拉完全展开后大约叠加 15% 的黑色，纯黑背景不会被抬灰，其他深色背景也会略微变暗。两组普通窗口背景数组、通知卡片和快捷开关配色不变。通知栏和控制中心共用这组下拉资源。
+
+实测同一白底页面，屏幕左右两侧背景像素的灰度中位数从 250 和 253 降到 213 和 216，收起通知栏后两侧仍为 255。这里记录的是截图像素值，范围为 0 到 255。测试时背景模糊已开启，仿生模式已关闭。
+
+现有 `raphael_black_shade.zip` 仍是 v1.9，单独刷回这个 ZIP 会丢掉增量补丁。已安装 v1.9 的手机只需在原模块的 `system/product/overlay/` 里增加 `RaphaelShadeDim.apk` 后重启，保留原有文件。要回退，移出这一份新增资源并重启。无需替换 SystemUI。重启后，下面两条查询应分别返回 `#26000000`、`3` 和 `#0`、`28`。
+
+```powershell
+adb shell cmd overlay lookup com.android.systemui com.android.systemui:array/shade_blend_colors
+adb shell cmd overlay lookup com.android.systemui com.android.systemui:array/window_background_blend_colors
+```
+
+单独重建资源包时，在仓库根目录执行以下命令。首次构建会在 Git 已忽略的 `_work/shade_dim/` 创建该资源包专用的本地签名文件。更新同一资源包时请沿用原签名，勿提交签名文件。
+
+```powershell
+python -B scripts/build_shade_dim.py --jdk D:/JSDK --build-tools D:/Android/Sdk/build-tools/33.0.2 --android-jar D:/Android/Sdk/platforms/android-33-ext5/android.jar
+```
+
 ## 目录
 
 - `magisk/`：锁屏自动亮度 Magisk 模块

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ShadeBlendBlurController reads color / blend mode pairs. Keep the
+         general window background, notifications and QS tile colors intact. -->
+    <array name="shade_blend_colors">
+        <item>#26000000</item>
+        <item>3</item>
+    </array>
+    <array name="shade_blend_colors_bionics">
+        <item>#26000000</item>
+        <item>3</item>
+    </array>
+</resources>
