@@ -26,9 +26,10 @@ def main():
     signer = [jdk / 'java.exe', '-jar', bt / 'lib/apksigner.jar']
     WORK.mkdir(parents=True, exist_ok=True)
     res = ET.parse(SOURCE / 'res/values/arrays.xml').getroot()
-    if len(res) != 2 or {a.get('name') for a in res} != {
-            'shade_blend_colors', 'shade_blend_colors_bionics'}:
-        raise ValueError('Only shade blend arrays should be changed')
+    if len(res) != 4 or {a.get('name') for a in res} != {
+            'shade_blend_colors', 'shade_blend_colors_bionics',
+            'window_background_blend_colors', 'window_background_blend_colors_bionics'}:
+        raise ValueError('Only shade and modal window blend arrays should be changed')
     for array in res:
         if array.tag != 'array' or len(array) != 2 or array[1].text != '3':
             raise ValueError('Expected one color and one source-over blend mode')
