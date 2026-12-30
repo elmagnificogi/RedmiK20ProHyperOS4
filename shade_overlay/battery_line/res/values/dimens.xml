@@ -1,0 +1,4 @@
+<resources>
+    <!-- Keep at least four pixels visible when the status bar shifts up by four. -->
+    <dimen name="battery_line_height">8px</dimen>
+</resources>

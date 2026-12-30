@@ -1,0 +1,6 @@
+id=raphael_battery_line
+name=Raphael Native Battery Line
+version=v1.1
+versionCode=2
+author=local
+description=Draw a 4px native line in the lower half of an 8px track to preserve OLED shifts. Requires battery style 2.

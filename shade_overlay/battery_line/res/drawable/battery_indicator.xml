@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clip xmlns:android="http://schemas.android.com/apk/res/android"
+    android:clipOrientation="horizontal" android:gravity="left">
+    <inset android:insetTop="4px">
+        <color android:color="#ff000000" />
+    </inset>
+</clip>
